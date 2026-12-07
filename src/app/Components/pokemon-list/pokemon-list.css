@@ -1,0 +1,47 @@
+.hide-heavy,
+.reveal-heavy{
+    margin: 1rem 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 3px;
+    outline: 0;
+    background-color: #26324d;
+    color: white;
+}
+
+.reveal-heavy{
+    background-color: #084c0d;
+}
+
+.poke-card-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.poke-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 24rem;
+  padding: 1rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.poke-card img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
+.poke-top {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.poke-card p {
+  margin: 0.25rem 0 0;
+  color: #555;
+}

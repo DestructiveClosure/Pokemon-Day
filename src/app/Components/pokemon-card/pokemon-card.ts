@@ -1,6 +1,7 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Pokemon } from '../../Services/Model/pokemon';
 import { PokemonEvent } from '../../Services/Model/pokemon-event';
+import { PokemonService } from '../../Services/pokemon-service';
 
 @Component({
   imports: [],
@@ -9,11 +10,16 @@ import { PokemonEvent } from '../../Services/Model/pokemon-event';
   templateUrl: './pokemon-card.html',
 })
 export class PokemonCard {
+  
+
   // Adding my first input of the app
   pokemon = input.required<Pokemon>();
 
   // Adding my first output of the app
   clicked = output<PokemonEvent>();
+
+  // Remove output to bind onto component in list template
+  remove = output<Pokemon>();
 
   expanded = true;
 
@@ -24,5 +30,12 @@ export class PokemonCard {
 
   toggle(): void{
     this.clicked.emit(this.pokemon());
+  }
+
+  // Function to emit the event
+
+  removePokemon(event: MouseEvent): void{
+    event.stopPropagation();
+    this.remove.emit(this.pokemon());
   }
 }

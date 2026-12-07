@@ -7,6 +7,10 @@
   transition: all ease-in-out;
 }
 
+.pokemon-card h2{
+  text-align: center;
+}
+
 .pokemon-card:hover {
   transform: translateY(-1px);
   box-shadow: 0 2px 2px rgb(0,0,0,0.2);

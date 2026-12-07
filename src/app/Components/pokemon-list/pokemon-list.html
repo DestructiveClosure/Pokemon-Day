@@ -1,6 +1,29 @@
-@for(pokemon of pokemonCharacters; track pokemon.id){
+@if (expanded) {
+    <div class="poke-card-wrapper">
+        @for (heavyPoke of heavyPokemon; track heavyPoke.id) {
+            
+                <div class="poke-card">
+                    <img [src]="heavyPoke.image" [alt]="heavyPoke.name" loading="lazy">
+                    <div class="poke-top">{{ heavyPoke.name }}</div>
+                    <p>Weight: {{ heavyPoke.weight }}</p>
+                </div>
+            
+        }
+    </div>
+}
+
+<button
+    [class.hide-heavy]="expanded"
+    [class.reveal-heavy]="!expanded"
+    (click)="hideHeavyCharacters($event)"
+>
+{{expanded ? "Hide Heavy Pokemon" : "Reveal Heavy Pokemon"}}
+</button>
+
+@for(pokemon of pokemonCharacters(); track pokemon.id){
     <app-pokemon-card
+    (remove)="onPokemonRemove($event)"
     [pokemon]="pokemon"
-    (clicked)="onCharacterOpen($event)"
+    
     ></app-pokemon-card>
 }
