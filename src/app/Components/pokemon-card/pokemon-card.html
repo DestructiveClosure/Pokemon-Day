@@ -6,21 +6,37 @@
   <div class="pokemon-info">
     <h2>{{ pokemon().name }}</h2>
 
-    <dl class="pokemon-stats">
-      <div class="stat">
-        <dt>EXP</dt>
-        <dd>{{ pokemon().baseExperience ?? '—' }}</dd>
-      </div>
+    @if(expanded){
+      <dl class="pokemon-stats">
+        <div class="stat">
+          <dt>EXP</dt>
+          <dd>{{ pokemon().baseExperience ?? '—' }}</dd>
+        </div>
 
-      <div class="stat">
-        <dt>HEIGHT</dt>
-        <dd>{{ pokemon().height }}</dd>
-      </div>
+        <div class="stat">
+          <dt>HEIGHT</dt>
+          <dd>{{ pokemon().height }}</dd>
+        </div>
 
-      <div class="stat">
-        <dt>WEIGHT</dt>
-        <dd>{{ pokemon().weight }}</dd>
-      </div>
-    </dl>
+        <div class="stat">
+          <dt>WEIGHT</dt>
+          <dd>{{ pokemon().weight }}</dd>
+        </div>
+      </dl>
+    }
+    <div class="button-actions">
+      <button
+        id="hide-btn"
+        (click)="hideDetails($event)"
+      >
+        Hide Details
+      </button>
+      <button
+        id="remove-btn"
+        (click)="hideDetails($event)"
+      >
+        Remove Pokemon
+      </button>
+    </div>
   </div>
 </article>
