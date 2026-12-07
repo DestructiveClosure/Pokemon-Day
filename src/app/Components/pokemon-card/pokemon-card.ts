@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Pokemon } from '../../Services/Model/pokemon';
+import { PokemonEvent } from '../../Services/Model/pokemon-event';
 
 @Component({
   imports: [],
@@ -6,4 +8,14 @@ import { Component } from '@angular/core';
   styleUrl: './pokemon-card.css',
   templateUrl: './pokemon-card.html',
 })
-export class PokemonCard {}
+export class PokemonCard {
+  // Adding my first input of the app
+  pokemon = input.required<Pokemon>();
+
+  // Adding my first output of the app
+  clicked = output<PokemonEvent>();
+
+  toggle(): void{
+    this.clicked.emit(this.pokemon());
+  }
+}

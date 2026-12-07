@@ -4,7 +4,8 @@ export interface Pokemon {
     baseExperience: number,
     height: number,
     weight: number,
-    image?: string | null
+    image?: string | null,
+    action?: 'opened' | 'favourited';
 }
 
 /*

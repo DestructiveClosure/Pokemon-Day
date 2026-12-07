@@ -1,1 +1,26 @@
-<p>pokemon-card works!</p>
+<article class="pokemon-card" (click)="toggle()">
+  <div class="pokemon-image">
+    <img [src]="pokemon().image" [alt]="pokemon().name" loading="lazy">
+  </div>
+
+  <div class="pokemon-info">
+    <h2>{{ pokemon().name }}</h2>
+
+    <dl class="pokemon-stats">
+      <div class="stat">
+        <dt>EXP</dt>
+        <dd>{{ pokemon().baseExperience ?? '—' }}</dd>
+      </div>
+
+      <div class="stat">
+        <dt>HEIGHT</dt>
+        <dd>{{ pokemon().height }}</dd>
+      </div>
+
+      <div class="stat">
+        <dt>WEIGHT</dt>
+        <dd>{{ pokemon().weight }}</dd>
+      </div>
+    </dl>
+  </div>
+</article>

@@ -1,9 +1,80 @@
 import { Component } from '@angular/core';
+import { Pokemon } from '../../Services/Model/pokemon';
+import { PokemonCard } from '../pokemon-card/pokemon-card';
+import { PokemonEvent } from '../../Services/Model/pokemon-event';
 
 @Component({
-  imports: [],
+  imports: [PokemonCard],
   selector: 'app-pokemon-list',
   styleUrl: './pokemon-list.css',
   templateUrl: './pokemon-list.html',
 })
-export class PokemonList {}
+export class PokemonList {
+
+
+
+  pokemonCharacters: Pokemon[] = [
+      {
+        id: 1,
+        name: "bulbasaur",
+        baseExperience: 64,
+        height: 7,
+        weight: 69,
+        action: "opened",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/1.png"
+      },
+      {
+        id: 2,
+        name: "ivysaur",
+        baseExperience: 142,
+        height: 10,
+        weight: 130,
+        action: "opened",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/2.png"
+      },
+      {
+        id: 3,
+        name: "venusaur",
+        baseExperience: 263,
+        height: 20,
+        weight: 1000,
+        action: "opened",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/3.png"
+      },
+      {
+        id: 4,
+        name: "charmander",
+        baseExperience: 62,
+        height: 6,
+        weight: 85,
+        action: "opened",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/4.png"
+      },
+      {
+        id: 5,
+        name: "charmeleon",
+        baseExperience: 142,
+        height: 11,
+        weight: 190,
+        action: "favourited",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/5.png"
+      },
+      {
+        id: 6,
+        name: "charizard",
+        baseExperience: 267,
+        height: 17,
+        weight: 905,
+        action: "opened",
+        image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/6.png"
+      }
+    ];
+
+    onCharacterOpen(pokemon: PokemonEvent): void{
+      console.log("===============\n")
+      console.log("ID: " + pokemon.id + "\nACTION: " + pokemon.action);
+      console.log("===============\n")
+    }
+
+
+}

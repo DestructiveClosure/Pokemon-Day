@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Pokemon } from './Services/Model/pokemon';
+import { PokemonList } from './Components/pokemon-list/pokemon-list';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [PokemonList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -61,4 +62,5 @@ export class App {
       image: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/6.png"
     }
   ];
+  
 }

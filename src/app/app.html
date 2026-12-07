@@ -1,5 +1,5 @@
 <div class="app-container">
-
+  
   <nav class="navbar">
     <div class="nav-brand">Pokédex</div>
   </nav>
@@ -11,35 +11,9 @@
       <p>Explore and discover your favorite Pokémon.</p>
     </header>
 
+
     <div class="container">
-      @for(pokemon of pokemonCharacters; track pokemon.id) {
-        <div class="pokemon-card">
-          <img src="{{pokemon.image}}" alt="{{pokemon.name}}">
-
-          <h2>{{pokemon.name}}</h2>
-
-          <dl>
-            <div class="card-badge">
-              <div>
-                <dt>EXP</dt>
-                <dd>{{pokemon.baseExperience}}</dd>
-              </div>
-
-              <div>
-                <dt>HEIGHT</dt>
-                <dd>{{pokemon.height}}</dd>
-              </div>
-
-              <div>
-                <dt>WEIGHT</dt>
-                <dd>{{pokemon.weight}}</dd>
-              </div>
-            </div>
-          </dl>
-        </div>
-      } @empty {
-        <div class="empty-state">There are no Pokémon</div>
-      }
+      <app-pokemon-list></app-pokemon-list>
     </div>
 
   </main>
