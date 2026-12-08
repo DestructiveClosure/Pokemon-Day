@@ -81,20 +81,35 @@
 }
 
 .button-actions button{
-  
   background-color: #26324d;
   padding: 16px;
-  width: 75%;
+  width: 200px;
   border: 0;
   outline: 0;
   border-radius: 3px;
   color: white;
   cursor: pointer;
+  font-size: 20px;
 }
+
+.button-actions a{
+  width: 200px;
+  border: 0;
+  outline: 0;
+  border-radius: 3px;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
 
 #hide-btn{
   margin-top: 1rem;
 }
 #remove-btn{
   background-color: #790c0c;
+}
+#detail-btn{
+  background-color: #332f2f;
 }

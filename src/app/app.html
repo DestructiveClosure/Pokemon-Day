@@ -1,7 +1,13 @@
 <div class="app-container">
   
   <nav class="navbar">
-    <div class="nav-brand">Pokédex</div>
+    <div class="right">
+      <div class="nav-brand">Pokédex</div>
+    </div>
+    <div class="right">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/add-pokemon" routerLinkActive="active">Add Pokemon</a>
+    </div>
   </nav>
 
   <main class="main-content">
@@ -13,7 +19,7 @@
 
 
     <div class="container">
-      <app-pokemon-list></app-pokemon-list>
+      <router-outlet/>
     </div>
 
   </main>

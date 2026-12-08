@@ -2,7 +2,7 @@
   <div class="pokemon-image">
     <img [src]="pokemon().image" [alt]="pokemon().name" loading="lazy">
   </div>
-
+  
   <div class="pokemon-info">
     <h2>{{ pokemon().name }}</h2>
 
@@ -36,6 +36,14 @@
         (click)="removePokemon($event)"
       >
         Remove Pokemon
+      </button>
+      <button
+      id="detail-btn">
+        <a 
+      
+        [routerLink]="['/pokemonList', pokemon().id]">
+          View Details
+        </a>
       </button>
     </div>
   </div>

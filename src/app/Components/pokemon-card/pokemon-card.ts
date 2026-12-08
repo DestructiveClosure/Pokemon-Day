@@ -2,9 +2,10 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { Pokemon } from '../../Services/Model/pokemon';
 import { PokemonEvent } from '../../Services/Model/pokemon-event';
 import { PokemonService } from '../../Services/pokemon-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-pokemon-card',
   styleUrl: './pokemon-card.css',
   templateUrl: './pokemon-card.html',

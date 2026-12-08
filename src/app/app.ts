@@ -4,7 +4,7 @@ import { PokemonList } from './Components/pokemon-list/pokemon-list';
 
 
 @Component({
-  imports: [PokemonList],
+  imports: [PokemonList, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

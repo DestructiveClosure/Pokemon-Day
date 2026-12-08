@@ -11,9 +11,15 @@
 .navbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 18px 32px;
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar .right{
+  display: flex;
+  gap: 10px;
 }
 
 .nav-brand {
@@ -37,6 +43,7 @@
 /* Page title */
 .page-header {
   margin-bottom: 28px;
+  text-align: center;
 }
 
 .page-header h1 {

@@ -1,3 +1,13 @@
 import { Routes } from '@angular/router';
+import { PokemonList } from './Components/pokemon-list/pokemon-list';
+import { PageNotFound } from './Components/page-not-found/page-not-found';
+import { PokemonDetail } from './Components/pokemon-detail/pokemon-detail';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    /* Defining app's routes */
+    { path: '', redirectTo: '/pokemonList', pathMatch: 'full' },
+    { path: 'pokemonList', component: PokemonList },
+    { path: 'pokemonList/:id', component: PokemonDetail },
+    //   { path: 'add-brewery', component: AddBrewery },
+    { path: '**', component: PageNotFound },   // 404, must be last
+];
