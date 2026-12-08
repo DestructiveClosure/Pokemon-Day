@@ -1,10 +1,19 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
+import { POKEMON_CONFIG } from './Config/pokemon-config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
+    provideRouter(routes),
+    /* Using the InjectionToken */
+    {
+      provide: POKEMON_CONFIG,
+      useValue: {
+        apiBaseUrl: 'https://pokeapi.co/api/v2/',
+        defaultCity: 'Windsor'
+      }
+    }
   ]
 };
