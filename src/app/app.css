@@ -40,6 +40,22 @@
   box-sizing: border-box;
 }
 
+.navbar .right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .right a {
+  color: #333;
+  text-decoration: none;
+}
+
+.navbar .right a:hover,
+.navbar .right a.active {
+  color: #2563eb;
+}
+
 /* Page title */
 .page-header {
   margin-bottom: 28px;

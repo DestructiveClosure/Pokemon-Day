@@ -19,4 +19,10 @@ const pokemon = {
     image: data.sprites.front_default,
 };
 
+HTML Form to add Pokemon
+name
+height
+weight
+baseExperience
+
 */

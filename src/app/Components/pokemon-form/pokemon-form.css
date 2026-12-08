@@ -1,0 +1,24 @@
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+input,
+button {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 0.5rem;
+  background: #2563eb;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
