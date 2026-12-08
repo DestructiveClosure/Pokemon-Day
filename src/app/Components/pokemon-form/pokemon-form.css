@@ -22,3 +22,16 @@ button {
 button:hover {
   background: #1d4ed8;
 }
+
+button:disabled {
+  background-color: #ccc;
+  color: #666;
+  border-color: #aaa;
+  cursor: not-allowed;
+}
+
+.error{
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(201, 17, 17);
+}
