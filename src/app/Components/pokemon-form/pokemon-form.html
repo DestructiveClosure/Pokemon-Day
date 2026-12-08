@@ -1,40 +1,62 @@
-<form action="" [formGroup]="pokemonForm" (ngSubmit)="onSubmit()">
-    <!-- Basic HTML Template -->
-    <!-- Create into Reactive Form -->
-    <label for="">Name</label>
-    <input 
-    formControlName="name" placeholder="Name" 
-    >
-    @if (pokemonForm.controls.name.touched &&
-        pokemonForm.controls.name.invalid) {
-        <p class="error">A name of at least 2 characters is required.</p>
-    }
-    <label for="weight">Weight</label>
-    <input 
-    type="number"
-    formControlName="weight"
-    min="10" max="250">
-    @if (pokemonForm.controls.weight.touched &&
-        pokemonForm.controls.weight.invalid) {
-        <p class="error">A weight between 10 and 250</p>
-    }
-    <label for="height">Height</label>
-    <input 
-    type="number"
-    formControlName="height" 
-    min="10" max="500">
-    <label 
-    
-    for="baseExp">Base Experience</label>
-    <input 
-    type="number"
-    formControlName="baseExp"
-    min="10" max="500">
-    <button 
-    [disabled]="pokemonForm.invalid"
-    type="submit">Add Pokemon</button>
-    
-</form>
+<div id="form-wrapper">
+    <h2>{{isEditMode() ? "Edit Pokemon" : "Add Pokemon"}}</h2>
+    <form action="" [formGroup]="pokemonForm" (ngSubmit)="onSubmit()">
+        <!-- Basic HTML Template -->
+        <!-- Create into Reactive Form -->
+        
+        <label for="">Name</label>
+        <input 
+        formControlName="name" placeholder="Name" 
+        >
+        @if (pokemonForm.controls.name.touched &&
+            pokemonForm.controls.name.invalid) {
+            <p class="error">A name of at least 2 characters is required.</p>
+        }
+        <label for="weight">Weight</label>
+        <input 
+        type="number"
+        formControlName="weight"
+        min="1" max="250">
+        @if (pokemonForm.controls.weight.touched &&
+            pokemonForm.controls.weight.invalid) {
+            <p class="error">A weight between 10 and 250</p>
+        }
+        <label for="height">Height</label>
+        <!-- @if(DEBUG()){
+            <p>Height control: {{ pokemonForm.controls.height.value }}</p>
+        } -->
+        <input 
+        type="number"
+        formControlName="height" 
+        min="1" max="500">
+        <label 
+        
+        for="baseExp">Base Experience</label>
+        <!-- @if(DEBUG()){
+            <p>Height control: {{ pokemonForm.controls.baseExp.value }}</p>
+        } -->
+        <input 
+        type="number"
+        formControlName="baseExp"
+        min="1" max="500">
+        <button 
+        [disabled]="pokemonForm.invalid"
+        type="submit">
+        {{isEditMode() ? "Edit Pokemon" : "Add Pokemon"}}
+        </button>
+        
+    </form>
+</div>
+
+@if(DEBUG()){
+    <p>Form valid: {{ pokemonForm.valid }}</p>
+    <p>Form invalid: {{ pokemonForm.invalid }}</p>
+
+    <p>Name errors: {{ pokemonForm.controls.name.errors | json }}</p>
+    <p>Weight errors: {{ pokemonForm.controls.weight.errors | json }}</p>
+    <p>Height errors: {{ pokemonForm.controls.height.errors | json }}</p>
+    <p>BaseExp errors: {{ pokemonForm.controls.baseExp.errors | json }}</p>
+}
 <!-- 
 HTML Form to add Pokemon
 name

@@ -52,19 +52,35 @@ export class MockPokemonService {
 
     pokemonCount = computed(() => this.pokemonList().length);
 
-    // Creating an add function
+      // Creating an add function
     addPokemon(newPokemon: Pokemon){
         this.pokemonList.update(oldList => [...oldList, newPokemon]);
     }
 
-     // There is no server to hand out ids yet, so a new brewery gets one more than the largest id.
+    // There is no server to hand out ids yet, so a new brewery gets one more than the largest id.
     nextId(): number {
         return Math.max(0, ...this.pokemonList().map((pokemon) => pokemon.id)) + 1;
+    }
+
+    // // Used by the form when editing. Same lookup as getById, named for that purpose.
+    getPokemon(id: number): Pokemon | undefined {
+        return this.getById(id);
     }
 
     removePokemon(id: number){
         console.log(`Removed pokemon.\nID: ${id}`)
         this.pokemonList.update(pokemon => pokemon.filter(poke => poke.id !== id));
+    }
+
+    // GetById Function
+
+    getById(id: number): Pokemon | undefined {
+        return this.pokemonList().find((poke) => poke.id === id);
+    }
+
+    // map() builds a new array, so the signal sees a new reference and notifies its readers.
+    updatePokemon(updated: Pokemon): void {
+        this.pokemonList.update((list) => list.map((poke) => (poke.id === updated.id ? updated : poke)));
     }
 
 

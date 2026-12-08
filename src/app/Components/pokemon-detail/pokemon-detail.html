@@ -23,9 +23,17 @@
       </dl>
 
       <a class="back-link" 
-      (click)="goBack()"
-      >Back to Pokémon</a>
-    </div>
+        (click)="goBack()"
+      >
+        Back to Pokémon
+      </a>
+      <button
+      id="edit-btn"
+      [routerLink]="['/edit', p.id]"
+      >
+        Edit Pokemon
+      </button>
+      </div>
   </article>
 } @else {
   <p class="not-found">Pokémon not found.</p>

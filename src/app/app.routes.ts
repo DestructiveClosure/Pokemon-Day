@@ -9,6 +9,7 @@ export const routes: Routes = [
     { path: '', redirectTo: '/pokemonList', pathMatch: 'full' },
     { path: 'pokemonList', component: PokemonList },
     { path: 'pokemonList/:id', component: PokemonDetail },
+    {path: 'edit/:id', component: PokemonForm},
     { path: 'add-pokemon', component: PokemonForm },
     { path: '**', component: PageNotFound },   // 404, must be last
 ];

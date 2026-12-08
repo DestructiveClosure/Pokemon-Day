@@ -27,6 +27,7 @@
   padding: 20px;
 }
 
+
 .pokemon-info h2 {
   margin: 0 0 18px;
   color: #202a44;
@@ -73,6 +74,21 @@
   background: #26324d;
   color: #fff;
   text-decoration: none;
+}
+
+
+#edit-btn{
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 12px 18px;
+    border-radius: 4px;
+    background: #788a0d;
+    color: #fff;
+    border: 0;
+    outline: 0;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .back-link:hover {
