@@ -57,6 +57,11 @@ export class MockPokemonService {
         this.pokemonList.update(oldList => [...oldList, newPokemon]);
     }
 
+     // There is no server to hand out ids yet, so a new brewery gets one more than the largest id.
+    nextId(): number {
+        return Math.max(0, ...this.pokemonList().map((pokemon) => pokemon.id)) + 1;
+    }
+
     removePokemon(id: number){
         console.log(`Removed pokemon.\nID: ${id}`)
         this.pokemonList.update(pokemon => pokemon.filter(poke => poke.id !== id));

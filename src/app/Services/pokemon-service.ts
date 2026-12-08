@@ -1,7 +1,7 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { Pokemon } from "./Model/pokemon";
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class PokemonService {
     // Capturing all of the data from App.ts into the Service
     private pokemonList = signal<Pokemon[]>([
@@ -71,6 +71,11 @@ export class PokemonService {
     // Creating an add function
     addPokemon(newPokemon: Pokemon){
         this.pokemonList.update(oldList => [...oldList, newPokemon]);
+    }
+
+    // There is no server to hand out ids yet, so a new brewery gets one more than the largest id.
+    nextId(): number {
+        return Math.max(0, ...this.pokemonList().map((pokemon) => pokemon.id)) + 1;
     }
 
     removePokemon(id: number){

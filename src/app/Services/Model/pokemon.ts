@@ -1,7 +1,7 @@
 export interface Pokemon {
     id: number,
     name: string,
-    baseExperience: number,
+    baseExperience?: number,
     height: number,
     weight: number,
     image?: string | null,
