@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: POKEMON_CONFIG,
       useValue: {
-        apiBaseUrl: 'https://pokeapi.co/api/v2/',
+        apiBaseUrl: 'https://pokeapi.co/api/v2',
         defaultCity: 'Windsor'
       }
     },

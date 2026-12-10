@@ -19,7 +19,7 @@
 >
 {{expanded ? "Hide Heavy Pokemon" : "Reveal Heavy Pokemon"}}
 </button>
-
+<div class="poke-card-wrapper">
 @for(pokemon of pokemonCharacters(); track pokemon.id){
     <app-pokemon-card
     (remove)="onPokemonRemove($event)"
@@ -27,3 +27,8 @@
     
     ></app-pokemon-card>
 }
+</div>
+
+<!-- 
+https://pokeapi.co/api/v2/pokemon
+-->

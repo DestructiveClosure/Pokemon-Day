@@ -3,6 +3,7 @@ import { Pokemon } from '../../Services/Model/pokemon';
 import { PokemonCard } from '../pokemon-card/pokemon-card';
 import { PokemonEvent } from '../../Services/Model/pokemon-event';
 import { PokemonService } from '../../Services/pokemon-service';
+import { PokemonApi } from '../../Services/pokemon-api';
 
 @Component({
   imports: [PokemonCard],
@@ -19,6 +20,10 @@ export class PokemonList {
     heavyPokemon = this.pokemonServ.heavyPokemonChars();
     pokemonCounter = this.pokemonServ.pokemonCount;
 
+    protected pokemonApi = inject(PokemonApi);
+
+    
+
 
 
     expanded = true;
@@ -26,6 +31,12 @@ export class PokemonList {
     constructor() {
       effect(() => {
         console.log(`Pokemon character count is currently: `, this.pokemonCounter())
+
+        console.log('Loading:', this.pokemonApi.pokemon.isLoading());
+
+        console.log('Data:', this.pokemonApi.pokemon.value());
+
+        console.log('Error:', this.pokemonApi.pokemon.error());
       })
     }
 
