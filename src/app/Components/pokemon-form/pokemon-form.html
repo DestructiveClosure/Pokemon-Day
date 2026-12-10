@@ -29,8 +29,10 @@
         type="number"
         formControlName="height" 
         min="1" max="500">
+        @if (pokemonForm.hasError('heightMatchesWeight')) {
+        <p class="error">Height and weight must be different.</p>
+        }
         <label 
-        
         for="baseExp">Base Experience</label>
         <!-- @if(DEBUG()){
             <p>Height control: {{ pokemonForm.controls.baseExp.value }}</p>

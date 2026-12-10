@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormControl, FormGroup, FormBuilder, Validators } 
 import { PokemonService } from '../../Services/pokemon-service';
 import { Pokemon } from '../../Services/Model/pokemon';
 import { Router } from '@angular/router';
+import { heightDiffersFromWeight } from '../../Validators/heightValidator';
 
 
 @Component({
@@ -33,6 +34,8 @@ export class PokemonForm {
     weight: ['', Validators.required],
     height: ['', Validators.required],
     baseExp: ['']
+  }, {
+    validators: heightDiffersFromWeight()
   })
 
   constructor(){
