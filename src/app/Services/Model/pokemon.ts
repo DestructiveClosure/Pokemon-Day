@@ -1,11 +1,27 @@
+// export interface Pokemon {
+//     id: number,
+//     name: string,
+//     baseExperience?: number,
+//     height: number,
+//     weight: number,
+//     image?: string | null,
+//     action?: 'opened' | 'favourited';
+// }
+
+// Changed modal to meet API response data structure
+
 export interface Pokemon {
-    id: number,
-    name: string,
-    baseExperience?: number,
-    height: number,
-    weight: number,
-    image?: string | null,
-    action?: 'opened' | 'favourited';
+  id: number;
+  name: string;
+  baseExperience?: number;
+  height: number;
+  weight: number;
+  image?: string | null;
+  action?: 'opened' | 'favourited';
+  stats?: {
+    name: string;
+    value: number;
+  }[];
 }
 
 /*

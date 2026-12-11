@@ -7,33 +7,33 @@
     <div class="pokemon-info">
       <h2>{{ p.name }}</h2>
 
-      <dl class="pokemon-stats">
-        <div class="stat">
-          <dt>EXP</dt>
-          <dd>{{ p.baseExperience ?? '—' }}</dd>
-        </div>
-        <div class="stat">
-          <dt>HEIGHT</dt>
-          <dd>{{ p.height }}</dd>
-        </div>
-        <div class="stat">
-          <dt>WEIGHT</dt>
-          <dd>{{ p.weight }}</dd>
-        </div>
-      </dl>
+      @if (pokemonApi.pokemonDetails.value(); as d) {
+        <dl class="pokemon-stats">
+          <div class="stat">
+            <dt>EXP</dt>
+            <dd>{{ d.base_experience }}</dd>
+          </div>
+          <div class="stat">
+            <dt>HEIGHT</dt>
+            <dd>{{ d.height }}</dd>
+          </div>
+          <div class="stat">
+            <dt>WEIGHT</dt>
+            <dd>{{ d.weight }}</dd>
+          </div>
+        </dl>
+      }
 
-      <a class="back-link" 
-        (click)="goBack()"
-      >
-        Back to Pokémon
-      </a>
-      <button
-      id="edit-btn"
-      [routerLink]="['/edit', p.id]"
-      >
-        Edit Pokemon
+      <a class="back-link" (click)="goBack()">Back to Pokémon</a>
+
+      <button id="edit-btn" [routerLink]="['/edit', p.id]">
+        Edit Pokémon
       </button>
-      </div>
+
+      @if(DEBUG()){
+        <button (click)="showDetails()">Show details</button>
+      }
+    </div>
   </article>
 } @else {
   <p class="not-found">Pokémon not found.</p>

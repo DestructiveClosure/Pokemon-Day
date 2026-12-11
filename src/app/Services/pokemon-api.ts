@@ -1,6 +1,7 @@
-import { effect, inject, Service } from '@angular/core';
+import { effect, inject, Service, signal } from '@angular/core';
 import { PokemonService } from './pokemon-service';
 import { POKEMON_CONFIG } from '../Config/pokemon-config';
+import { computed } from '@angular/core';
 import { Pokemon } from './Model/pokemon';
 import { httpResource } from '@angular/common/http';
 
@@ -16,8 +17,28 @@ export interface PokemonListItem {
     url: string;
 }
 
+// PokemonDetailsResponse interface
+
+interface PokemonDetailsResponse {
+  id: number;
+  name: string;
+  base_experience: number;
+  height: number;
+  weight: number;
+  sprites: {
+    front_default: string | null;
+  };
+  stats: {
+    base_stat: number;
+    stat: {
+      name: string;
+    };
+  }[];
+}
+
 @Service()
 export class PokemonApi {
+    private DEBUG = true;
     protected pokemonServ = inject(PokemonService);
     // Inject config file into the service
 
@@ -25,6 +46,9 @@ export class PokemonApi {
     // Inject HTTP Client to fetch Pokemon characters
 
     protected url = `${this.config.apiBaseUrl}/pokemon`;
+
+    // Capturing the selectedPokemonId
+    selectedPokemonId = signal<number | null>(null);
 
     constructor(){
         effect(() => {
@@ -35,11 +59,21 @@ export class PokemonApi {
                 ...pokemon,
                 id: Number(pokemon.url.split('/').filter(Boolean).pop())
             }));
-            this.pokemonServ.setPokemonList(pokemonList)
-            console.log('Pokemon:', pokemonList);
+            
+            if(this.DEBUG){
+                this.pokemonServ.setPokemonList(pokemonList)
+                console.log('Pokemon: ', pokemonList);
+                 // Reading the details request
+                this.selectedPokemonId.set(5); // Temporarily setting the pokemonID to test
+                
+                if (this.pokemonDetails.hasValue()) {
+                        console.log('Pokemon details:', this.pokemonDetails.value());
+                }
+            }
         })
     }
 
+    // PokemonResponse for each pokemon
     pokemon = httpResource<PokemonResponse>(
         () => `${this.url}`,
         {
@@ -51,6 +85,16 @@ export class PokemonApi {
             }
         }
     )
+
+    pokemonDetails = httpResource<PokemonDetailsResponse>(() => {
+        const id = this.selectedPokemonId();
+
+        if(id === null) return undefined;
+
+        return `${this.url}/${id}`;
+    })
+
+    
 
     
 }

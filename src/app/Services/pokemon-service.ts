@@ -62,17 +62,16 @@ export class PokemonService {
         }
     ]);
 
-    // Basic Pokémon list from PokéAPI
     private pokemonApiList = signal<PokemonListItem[]>([]);
 
-    // Read-only signals
+  
     pokemonCharacters = this.pokemonList.asReadonly();
 
     pokemonApiCharacters = this.pokemonApiList.asReadonly();
 
-    // Computed signals
+
     heavyPokemonChars = computed(() =>
-        this.pokemonList().filter(pokemon => pokemon.weight > 250)
+        this.pokemonList().filter(pokemon => pokemon.weight > 155)
     );
 
     pokemonCount = computed(() => this.pokemonList().length);

@@ -32,11 +32,9 @@ export class PokemonList {
       effect(() => {
         console.log(`Pokemon character count is currently: `, this.pokemonCounter())
 
-        console.log('Loading:', this.pokemonApi.pokemon.isLoading());
-
+        // console.log('Loading:', this.pokemonApi.pokemon.isLoading());
         console.log('Data:', this.pokemonApi.pokemon.value());
-
-        console.log('Error:', this.pokemonApi.pokemon.error());
+        // console.log('Error:', this.pokemonApi.pokemon.error());
       })
     }
 
