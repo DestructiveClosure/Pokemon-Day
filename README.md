@@ -57,3 +57,25 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+Suggestions of three changes:
+
+Populate displayed Pokémon collection from PokéAPI instead of the original six hardcoded Pokémon.
+
+Keep individual Pokémon details request separate, so details are only fetched when someone opens a Pokémon.
+
+Keep debugging tools so you can inspect both API responses.
+
+One important detail: PokéAPI supports pagination through limit and offset.
+
+Connected Pokémon list to PokéAPI.
+
+Created toPokemon() mapping function.
+
+Preserved Add, Edit and Remove functionality.
+
+Loaded individual Pokémon details through httpResource.
+
+Connected asynchronous API responses to reactive forms.
+
+Started working towards a single source of truth with PokemonService.

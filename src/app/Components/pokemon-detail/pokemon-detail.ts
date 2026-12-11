@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal, effect } from '@angular/core';
 import { PokemonService } from '../../Services/pokemon-service';
 import { Router, RouterLink } from '@angular/router';
 import { PokemonApi } from '../../Services/pokemon-api';
@@ -17,30 +17,64 @@ export class PokemonDetail {
 
     private pokemonServ = inject(PokemonService);
 
-    private DEBUG = signal<boolean>(false);
+    protected DEBUG = signal<boolean>(true);
 
     // Debugging 
-    private pokemonApi = inject(PokemonApi);
+    protected pokemonApi = inject(PokemonApi);
 
     // Find the matching pokemon to display on the view
     pokemon = computed(() => this.pokemonServ.pokemonCharacters().find(poke => poke.id === Number(this.id())));
 
-    // Capturing all the pokemon in one array of 'details'
-    private details = this.pokemonApi.pokemonDetails.value();
     
+    constructor(){
+        // Effect 1: Request details for selected pokemon
+        effect(() => {
+            const id = Number(this.id());
 
-    showDetails() {
-        if (!this.pokemonApi.pokemonDetails.hasValue()) return;
+            this.pokemonApi.selectedPokemonId.set(id);
+            
+        }) 
+        // Store API details in PokeService
+        effect(() => {
 
-        const details = this.pokemonApi.pokemonDetails.value();
+            if (!this.pokemonApi.pokemonDetails.hasValue()) {
+                return;
+            }
 
-        console.log(details.name);
-        console.log(details.stats);
-        console.log('Pokemon details:', details);
-        // Logging all the keys in the object
-        console.log('All keys:', Object.keys(details));
+            const details = this.pokemonApi.pokemonDetails.value();
+
+            if (details.id !== Number(this.id())) {
+                return;
+            }
+
+            const existingPokemon = this.pokemonServ.getPokemon(details.id);
+
+            if (!existingPokemon) {
+                return;
+            }
+
+            // Only update if additional information is missing
+            const needsUpdate =
+                existingPokemon.baseExperience == null ||
+                existingPokemon.stats == null;
+
+            if (!needsUpdate) {
+                return;
+            }
+
+            this.pokemonServ.updatePokemon({
+                ...existingPokemon,
+                baseExperience: existingPokemon.baseExperience ?? details.base_experience,
+                height: existingPokemon.height ?? details.height,
+                weight: existingPokemon.weight ?? details.weight,
+                stats: existingPokemon.stats ?? details.stats.map(stat => ({
+                    name: stat.stat.name,
+                    value: stat.base_stat
+                }))
+            });
+
+        });
     }
-
     goBack(): void{
         this.router.navigate(['/pokemonList']);
     }

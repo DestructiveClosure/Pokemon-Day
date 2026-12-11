@@ -71,8 +71,8 @@ export class MockPokemonService {
    
        // Computed signals
        heavyPokemonChars = computed(() =>
-           this.pokemonList().filter(pokemon => pokemon.weight > 250)
-       );
+        this.pokemonList().filter(pokemon => (pokemon.weight ?? 0) > 155)
+    );
    
        pokemonCount = computed(() => this.pokemonList().length);
    

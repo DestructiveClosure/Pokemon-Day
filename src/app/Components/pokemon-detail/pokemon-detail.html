@@ -1,3 +1,4 @@
+
 @if (pokemon(); as p) {
   <article class="pokemon-card">
     <div class="pokemon-image">
@@ -7,32 +8,43 @@
     <div class="pokemon-info">
       <h2>{{ p.name }}</h2>
 
-      @if (pokemonApi.pokemonDetails.value(); as d) {
-        <dl class="pokemon-stats">
+      <dl class="pokemon-stats">
+        <div class="stat">
+          <dt>EXP</dt>
+          <dd>{{ p.baseExperience ?? 'N/A' }}</dd>
+        </div>
+
+        <div class="stat">
+          <dt>HEIGHT</dt>
+          <dd>{{ p.height }}</dd>
+        </div>
+
+        <div class="stat">
+          <dt>WEIGHT</dt>
+          <dd>{{ p.weight }}</dd>
+        </div>
+      </dl>
+
+      <h3>Base Stats</h3>
+
+      @if (p.stats?.length) {
+        @for (stat of p.stats; track stat.name) {
           <div class="stat">
-            <dt>EXP</dt>
-            <dd>{{ d.base_experience }}</dd>
+            <dt>{{ stat.name }}</dt>
+            <dd>{{ stat.value }}</dd>
           </div>
-          <div class="stat">
-            <dt>HEIGHT</dt>
-            <dd>{{ d.height }}</dd>
-          </div>
-          <div class="stat">
-            <dt>WEIGHT</dt>
-            <dd>{{ d.weight }}</dd>
-          </div>
-        </dl>
+        }
+      } @else {
+        <p>Base stats unavailable.</p>
       }
 
-      <a class="back-link" (click)="goBack()">Back to Pokémon</a>
+      <a class="back-link" (click)="goBack()">
+        Back to Pokémon
+      </a>
 
       <button id="edit-btn" [routerLink]="['/edit', p.id]">
         Edit Pokémon
       </button>
-
-      @if(DEBUG()){
-        <button (click)="showDetails()">Show details</button>
-      }
     </div>
   </article>
 } @else {

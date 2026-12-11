@@ -16,7 +16,7 @@
         <input 
         type="number"
         formControlName="weight"
-        min="1" max="250">
+        min="1" max="2000">
         @if (pokemonForm.controls.weight.touched &&
             pokemonForm.controls.weight.invalid) {
             <p class="error">A weight between 10 and 250</p>
@@ -28,7 +28,7 @@
         <input 
         type="number"
         formControlName="height" 
-        min="1" max="500">
+        min="1" max="2000">
         @if (pokemonForm.hasError('heightMatchesWeight')) {
         <p class="error">Height and weight must be different.</p>
         }

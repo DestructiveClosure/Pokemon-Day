@@ -6,7 +6,7 @@
   <div class="pokemon-info">
     <h2>{{ pokemon().name }}</h2>
 
-    @if(expanded){
+    <!-- @if(expanded){
       <dl class="pokemon-stats">
         <div class="stat">
           <dt>EXP</dt>
@@ -23,14 +23,14 @@
           <dd>{{ pokemon().weight }}</dd>
         </div>
       </dl>
-    }
+    } -->
     <div class="button-actions">
-      <button
+      <!-- <button
         id="hide-btn"
         (click)="hideDetails($event)"
       >
         Hide Details
-      </button>
+      </button> -->
       <button
         id="remove-btn"
         (click)="removePokemon($event)"

@@ -5,7 +5,7 @@ import { PokemonService } from '../../Services/pokemon-service';
 import { Pokemon } from '../../Services/Model/pokemon';
 import { Router } from '@angular/router';
 import { heightDiffersFromWeight } from '../../Validators/heightValidator';
-
+import { PokemonApi } from '../../Services/pokemon-api';
 
 @Component({
   imports: [ReactiveFormsModule, JsonPipe],
@@ -23,6 +23,10 @@ export class PokemonForm {
 
   private pokemonServ = inject(PokemonService);
 
+  // Injecting API
+
+  private pokemonApi = inject(PokemonApi);
+
   id = input<string>();
   // private isEditMode = signal<boolean>(false);
   // Computing the isEditMode to check if the current id is equal not equal to undefined
@@ -39,13 +43,17 @@ export class PokemonForm {
   })
 
   constructor(){
-    // An effect reruns when id() changes, so going from /edit/1 to /edit/2
-    // refills the form even though Angular reuses the same component.
+    // Effect 1: Watch the Route ID
     effect(() => {
       const id = this.id();
+
       if (id === undefined) {
         return;
       }
+
+      // using the route ID to tell the API which pokemon we want.
+      this.pokemonApi.selectedPokemonId.set(Number(id));
+
       const pokemon = this.pokemonServ.getPokemon(Number(id));
 
       if (pokemon) {
@@ -69,13 +77,37 @@ export class PokemonForm {
           console.log('Base Exp:', this.pokemonForm.controls.baseExp.value);
       }
     });
+
+    // Effect 2: Watch for API Details
+    effect(() => {
+      if (!this.pokemonApi.pokemonDetails.hasValue()) {
+          return;
+      }
+
+      const details = this.pokemonApi.pokemonDetails.value();
+
+
+      if(details.id !== Number(this.id())) return;
+
+      this.pokemonForm.patchValue({
+        name: details.name,
+        weight: String(details.weight),
+        height: String(details.height),
+        baseExp: String(details.base_experience)
+      })
+
+    
+      console.log("Form populated: ", this.pokemonForm.value);
+    })
+
+
   }
 
   protected onSubmit(): void{
 
-    if(this.pokemonForm.invalid){
-      return;
-    }
+      if(this.pokemonForm.invalid){
+        return;
+      }
 
     
     
@@ -87,12 +119,14 @@ export class PokemonForm {
 
       let editing = this.isEditMode();
 
+      const existingPokemon = this.pokemonServ.getPokemon(id);
+
       const pokemon: Pokemon = {
+        ...existingPokemon,
         id,
         name: formValue.name ?? '',
         weight: Number(formValue.weight),
-        height: Number(formValue.height),
-        image: 'assets/images/poke-placeholder.png',
+        height: Number(formValue.height)
       }
 
       if(formValue.baseExp){

@@ -36,6 +36,15 @@ interface PokemonDetailsResponse {
   }[];
 }
 
+export function toPokemon(pokemon: PokemonListItem): Pokemon{
+    const id = Number(pokemon.url.split('/').filter(Boolean).pop());
+    return {
+        id,
+        name: pokemon.name,
+        image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
+    }
+}
+
 @Service()
 export class PokemonApi {
     private DEBUG = true;
@@ -50,21 +59,28 @@ export class PokemonApi {
     // Capturing the selectedPokemonId
     selectedPokemonId = signal<number | null>(null);
 
+    // Set the Pokemon ID selected on the detail page
+    setSelectedPokemon(id: number): void {
+        this.selectedPokemonId.set(id);
+    }
+
     constructor(){
         effect(() => {
             // Setting characters to the new characters from the response data when value changes / Remove locally
             const response = this.pokemon.value();
 
-            const pokemonList = response.results.map(pokemon => ({
-                ...pokemon,
-                id: Number(pokemon.url.split('/').filter(Boolean).pop())
-            }));
-            
+            // const pokemonList = response.results.map(pokemon => ({
+            //     ...pokemon,
+            //     id: Number(pokemon.url.split('/').filter(Boolean).pop())
+            // }));
+            const pokemonList = response.results.map(toPokemon);
+            this.pokemonServ.setPokeCharacters(pokemonList)
             if(this.DEBUG){
-                this.pokemonServ.setPokemonList(pokemonList)
+                
                 console.log('Pokemon: ', pokemonList);
+
                  // Reading the details request
-                this.selectedPokemonId.set(5); // Temporarily setting the pokemonID to test
+                // this.selectedPokemonId.set(5); // Temporarily setting the pokemonID to test
                 
                 if (this.pokemonDetails.hasValue()) {
                         console.log('Pokemon details:', this.pokemonDetails.value());
