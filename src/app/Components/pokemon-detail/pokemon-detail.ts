@@ -2,9 +2,12 @@ import { Component, computed, inject, input, signal, effect } from '@angular/cor
 import { PokemonService } from '../../Services/pokemon-service';
 import { Router, RouterLink } from '@angular/router';
 import { PokemonApi } from '../../Services/pokemon-api';
+import { TitleCasePipe } from '@angular/common';
+import { PokemonHeightPipe } from '../../Pipes/pokemon-height-pipe';
+import { PokemonWeightPipe } from '../../Pipes/pokemon-weight-pipe';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TitleCasePipe, PokemonHeightPipe, PokemonWeightPipe],
   selector: 'app-pokemon-detail',
   styleUrl: './pokemon-detail.css',
   templateUrl: './pokemon-detail.html',

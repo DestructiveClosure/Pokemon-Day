@@ -6,7 +6,7 @@
     </div>
 
     <div class="pokemon-info">
-      <h2>{{ p.name }}</h2>
+      <h2>{{ p.name | titlecase }}</h2>
 
       <dl class="pokemon-stats">
         <div class="stat">
@@ -16,12 +16,12 @@
 
         <div class="stat">
           <dt>HEIGHT</dt>
-          <dd>{{ p.height }}</dd>
+          <dd>{{ p.height | pokemonHeight }}</dd>
         </div>
 
         <div class="stat">
           <dt>WEIGHT</dt>
-          <dd>{{ p.weight }}</dd>
+          <dd>{{ p.weight | pokemonWeight }}</dd>
         </div>
       </dl>
 

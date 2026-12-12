@@ -1,15 +1,30 @@
 import { Routes } from '@angular/router';
-import { PokemonList } from './Components/pokemon-list/pokemon-list';
-import { PageNotFound } from './Components/page-not-found/page-not-found';
-import { PokemonDetail } from './Components/pokemon-detail/pokemon-detail';
-import { PokemonForm } from './Components/pokemon-form/pokemon-form';
 
 export const routes: Routes = [
     /* Defining app's routes */
-    { path: '', redirectTo: '/pokemonList', pathMatch: 'full' },
-    { path: 'pokemonList', component: PokemonList },
-    { path: 'pokemonList/:id', component: PokemonDetail },
-    {path: 'edit/:id', component: PokemonForm},
-    { path: 'add-pokemon', component: PokemonForm },
-    { path: '**', component: PageNotFound },   // 404, must be last
+    { 
+        path: '', 
+        redirectTo: '/pokemonList', 
+        pathMatch: 'full' 
+    },
+    {
+        path: 'pokemonList',
+        loadComponent: () => import('./Components/pokemon-list/pokemon-list').then(m => m.PokemonList)
+    },
+    {
+        path: 'pokemonList/:id', 
+        loadComponent: () => import('./Components/pokemon-detail/pokemon-detail').then(m => m.PokemonDetail)
+    },
+    {
+        path: 'edit/:id', 
+        loadComponent: () => import('./Components/pokemon-form/pokemon-form').then(m => m.PokemonForm)
+    },
+    { 
+        path: 'add-pokemon',
+        loadComponent: () => import('./Components/pokemon-form/pokemon-form').then(m => m.PokemonForm)
+    },
+    { 
+        path: '**', 
+        loadComponent: () => import('./Components/page-not-found/page-not-found').then(m => m.PageNotFound)
+    },   // 404, must be last
 ];
