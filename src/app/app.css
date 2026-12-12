@@ -25,7 +25,7 @@
 .nav-brand {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #2563eb;
+  color: var(--mat-sys-primary);
 }
 
 /* Main content */
@@ -47,7 +47,9 @@
 }
 
 .navbar .right a {
-  color: #333;
+  color: var(--mat-sys-secondary);
+  font-weight: 600;
+  font-size: 18px;
   text-decoration: none;
 }
 

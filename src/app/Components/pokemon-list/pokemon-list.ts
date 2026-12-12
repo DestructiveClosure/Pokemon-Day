@@ -4,6 +4,7 @@ import { PokemonCard } from '../pokemon-card/pokemon-card';
 import { PokemonEvent } from '../../Services/Model/pokemon-event';
 import { PokemonService } from '../../Services/pokemon-service';
 import { PokemonApi } from '../../Services/pokemon-api';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [PokemonCard],
@@ -21,6 +22,10 @@ export class PokemonList {
     pokemonCounter = this.pokemonServ.pokemonCount;
 
     protected pokemonApi = inject(PokemonApi);
+
+    private snackBar = inject(MatSnackBar);
+
+    
 
     
 
@@ -112,6 +117,7 @@ export class PokemonList {
 
     onPokemonRemove(pokemon: Pokemon): void{
       this.pokemonServ.removePokemon(pokemon.id);
+      this.snackBar.open("Removed " + pokemon.name + " successfully.", "Close");
     }
 
 

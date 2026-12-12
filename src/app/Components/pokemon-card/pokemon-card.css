@@ -1,11 +1,4 @@
-.pokemon-card {
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgb(31 41 55 / 8%);
-  transition: all ease-in-out;
-}
+
 
 .pokemon-card h2{
   text-align: center;

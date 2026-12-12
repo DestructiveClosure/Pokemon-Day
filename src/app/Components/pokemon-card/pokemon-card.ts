@@ -4,9 +4,10 @@ import { PokemonEvent } from '../../Services/Model/pokemon-event';
 import { PokemonService } from '../../Services/pokemon-service';
 import { RouterLink } from '@angular/router';
 import { CopyText } from '../../Directives/copy-text';
+import {MatCardModule} from '@angular/material/card';
 
 @Component({
-  imports: [RouterLink, CopyText],
+  imports: [RouterLink, CopyText,MatCardModule],
   selector: 'app-pokemon-card',
   styleUrl: './pokemon-card.css',
   templateUrl: './pokemon-card.html',
@@ -47,3 +48,24 @@ export class PokemonCard {
     setTimeout(() => this.copied.set(false), 2000);
   }
 }
+
+
+/* 
+
+1. Add Mat-Card ✅
+
+2. Add Mat-Input to Form ✅
+
+3. Add Mat-Snackbar on Edit and Add ✅
+
+4. Add Mat-Dialog on Remove Confirm?
+
+5. Add Mat-Paginator
+
+
+
+
+
+
+
+*/

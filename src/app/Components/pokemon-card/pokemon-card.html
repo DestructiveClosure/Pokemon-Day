@@ -1,36 +1,14 @@
-<article class="pokemon-card" (click)="toggle()">
+<mat-card class="pokemon-card" (click)="toggle()" appearance="outlined">
+  <mat-card-header>
+    <h2>{{ pokemon().name }}</h2>
+  </mat-card-header>
   <div class="pokemon-image">
     <img [src]="pokemon().image" [alt]="pokemon().name" loading="lazy">
   </div>
   
   <div class="pokemon-info">
-    <h2>{{ pokemon().name }}</h2>
-
-    <!-- @if(expanded){
-      <dl class="pokemon-stats">
-        <div class="stat">
-          <dt>EXP</dt>
-          <dd>{{ pokemon().baseExperience ?? '—' }}</dd>
-        </div>
-
-        <div class="stat">
-          <dt>HEIGHT</dt>
-          <dd>{{ pokemon().height }}</dd>
-        </div>
-
-        <div class="stat">
-          <dt>WEIGHT</dt>
-          <dd>{{ pokemon().weight }}</dd>
-        </div>
-      </dl>
-    } -->
-    <div class="button-actions">
-      <!-- <button
-        id="hide-btn"
-        (click)="hideDetails($event)"
-      >
-        Hide Details
-      </button> -->
+    
+    <mat-card-actions class="button-actions">
       <button
         id="remove-btn"
         (click)="removePokemon($event)"
@@ -54,6 +32,7 @@
       >
         {{copied() ? 'Copied!' : 'Copy'}}
       </button>
-    </div>
+      
+    </mat-card-actions>
   </div>
-</article>
+</mat-card>

@@ -6,9 +6,12 @@ import { Pokemon } from '../../Services/Model/pokemon';
 import { Router } from '@angular/router';
 import { heightDiffersFromWeight } from '../../Validators/heightValidator';
 import { PokemonApi } from '../../Services/pokemon-api';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule, JsonPipe, MatInputModule, MatFormFieldModule],
   selector: 'app-pokemon-form',
   styleUrl: './pokemon-form.css',
   templateUrl: './pokemon-form.html',
@@ -22,6 +25,10 @@ export class PokemonForm {
   private router = inject(Router);
 
   private pokemonServ = inject(PokemonService);
+
+  // Injecting SnackBar
+
+  private snackBar = inject(MatSnackBar);
 
   // Injecting API
 
@@ -134,8 +141,11 @@ export class PokemonForm {
       }
 
       if (editing) {
+        this.snackBar.open("Updated " + formValue.name + " successfully.", "Close");
         this.pokemonServ.updatePokemon(pokemon);
+        
       } else {
+        this.snackBar.open("Add " + formValue.name + " successful.", "Close");
         this.pokemonServ.addPokemon(pokemon);
       }
       this.router.navigate(['/pokemonList']);

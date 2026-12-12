@@ -71,7 +71,7 @@ export class PokemonService {
 
 
     heavyPokemonChars = computed(() =>
-        this.pokemonList().filter(pokemon => (pokemon.weight ?? 0) > 155)
+        this.pokemonList().filter(pokemon => (pokemon.weight ?? 0) > 10)
     );
 
     pokemonCount = computed(() => this.pokemonList().length);
