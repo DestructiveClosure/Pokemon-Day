@@ -44,5 +44,6 @@ export class PokemonCard {
 
   showCopiedNotice(): void{
     this.copied.set(true);
+    setTimeout(() => this.copied.set(false), 2000);
   }
 }
