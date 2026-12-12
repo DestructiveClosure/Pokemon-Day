@@ -45,6 +45,15 @@
           View Details
         </a>
       </button>
+      <button
+          (click)="$event.stopPropagation()"
+          (appCopyTextCopied)="showCopiedNotice()"
+          [appCopyText]="'Pokemon: ' + (pokemon().name
+            ? pokemon().name[0].toUpperCase() + pokemon().name.slice(1)
+            : '')"
+      >
+        {{copied() ? 'Copied!' : 'Copy'}}
+      </button>
     </div>
   </div>
 </article>

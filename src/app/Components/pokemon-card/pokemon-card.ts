@@ -3,9 +3,10 @@ import { Pokemon } from '../../Services/Model/pokemon';
 import { PokemonEvent } from '../../Services/Model/pokemon-event';
 import { PokemonService } from '../../Services/pokemon-service';
 import { RouterLink } from '@angular/router';
+import { CopyText } from '../../Directives/copy-text';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CopyText],
   selector: 'app-pokemon-card',
   styleUrl: './pokemon-card.css',
   templateUrl: './pokemon-card.html',
@@ -13,6 +14,7 @@ import { RouterLink } from '@angular/router';
 export class PokemonCard {
   
 
+  copied = signal(false);
   // Adding my first input of the app
   pokemon = input.required<Pokemon>();
 
@@ -38,5 +40,9 @@ export class PokemonCard {
   removePokemon(event: MouseEvent): void{
     event.stopPropagation();
     this.remove.emit(this.pokemon());
+  }
+
+  showCopiedNotice(): void{
+    this.copied.set(true);
   }
 }
