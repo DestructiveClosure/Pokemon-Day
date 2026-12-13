@@ -20,14 +20,42 @@
 {{expanded ? "Hide Heavy Pokemon" : "Reveal Heavy Pokemon"}}
 </button>
 <div class="poke-card-wrapper">
-@for(pokemon of pokemonCharacters(); track pokemon.id){
+<!-- @for(pokemon of pokemonCharacters(); track pokemon.id){
     <app-pokemon-card
     (remove)="onPokemonRemove($event)"
     [pokemon]="pokemon"
     
     ></app-pokemon-card>
+} @empty{
+    <p>No pokemon found</p>
+} -->
+@if(apiPaths.isLoading()){
+    <p>Loading pokemon...</p>
+}@else if(apiPaths.error()){
+    <p>Error loading pokemon</p>
+}@else {
+    @for(pokemon of pagedPokemon(); track pokemon.id){
+        <app-pokemon-card
+        (remove)="onPokemonRemove($event)"
+        [pokemon]="pokemon"
+        
+        ></app-pokemon-card>
+    } @empty{
+        <p>No pokemon found</p>
+    }
 }
 </div>
+
+<!-- Paginator -->
+<mat-paginator
+    aria-label="Pokemon Characters"
+    [length]="apiPaths.value().count"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 20]"
+    (page)="onPage($event)"
+
+></mat-paginator>
 
 <!-- 
 https://pokeapi.co/api/v2/pokemon

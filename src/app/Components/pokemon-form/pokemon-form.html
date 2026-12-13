@@ -6,37 +6,49 @@
         <mat-form-field>
             <mat-label>Name</mat-label>
             <input matInput  formControlName="name" placeholder="Ex. John Smith">
+            @if (pokemonForm.controls.name.touched && pokemonForm.controls.name.hasError('required')) {
+                <mat-error>Name is required.</mat-error>
+            } @else if (pokemonForm.controls.name.touched && pokemonForm.controls.name.hasError('minlength')) {
+                <mat-error>A name of at least 2 characters is required.</mat-error>
+            }
         </mat-form-field>
-        @if (pokemonForm.controls.name.touched &&
-            pokemonForm.controls.name.invalid) {
-            <p class="error">A name of at least 2 characters is required.</p>
-        }
+        
 
         <mat-form-field>
             <mat-label>Weight</mat-label>
             <input matInput type="number"  formControlName="weight" placeholder="Ex. 22">
+            @if (pokemonForm.controls.weight.touched && pokemonForm.controls.weight.invalid) {
+                <mat-error>Weight must be between 10 and 250.</mat-error>
+            }
         </mat-form-field>
-        @if (pokemonForm.controls.weight.touched &&
-            pokemonForm.controls.weight.invalid) {
-            <p class="error">A weight between 10 and 250</p>
-        }
+        
         <mat-form-field>
             <mat-label>Height</mat-label>
             <input matInput type="number"  formControlName="height" placeholder="Ex. 22">
+            @if (pokemonForm.controls.height.touched && pokemonForm.controls.height.invalid) {
+                <mat-error>Enter a valid height.</mat-error>
+            } @else if (pokemonForm.controls.height.touched && pokemonForm.hasError('heightMatchesWeight')) {
+                <mat-error>Height and weight must be different.</mat-error>
+            }
         </mat-form-field>
+        
         
         <!-- @if(DEBUG()){
             <p>Height control: {{ pokemonForm.controls.height.value }}</p>
         } -->
         
-        @if (pokemonForm.hasError('heightMatchesWeight')) {
+        <!-- @if (pokemonForm.hasError('heightMatchesWeight')) {
         <p class="error">Height and weight must be different.</p>
-        }
+        } -->
 
         <mat-form-field>
             <mat-label>Base Experience</mat-label>
             <input matInput type="number"  formControlName="baseExp" placeholder="Ex. 199">
+            @if (pokemonForm.controls.baseExp.touched && pokemonForm.controls.baseExp.invalid) {
+                <mat-error>Enter a valid base experience.</mat-error>
+            }
         </mat-form-field>
+        
         <button 
         [disabled]="pokemonForm.invalid"
         type="submit">

@@ -120,4 +120,18 @@ export class PokemonService {
     setPokemonList(pokemon: PokemonListItem[]): void {
         this.pokemonApiList.set(pokemon);
     }
+
+    upsertPokemon(pokemon: Pokemon): void {
+        this.pokemonList.update(current => {
+            const index = current.findIndex(item => item.id === pokemon.id);
+
+            if (index === -1) {
+            return [...current, pokemon];
+            }
+
+            return current.map(item =>
+            item.id === pokemon.id ? { ...item, ...pokemon } : item
+            );
+        });
+    }
 }

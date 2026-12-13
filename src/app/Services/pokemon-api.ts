@@ -1,4 +1,4 @@
-import { effect, inject, Service, signal } from '@angular/core';
+import { effect, inject, Service, Signal, signal } from '@angular/core';
 import { PokemonService } from './pokemon-service';
 import { POKEMON_CONFIG } from '../Config/pokemon-config';
 import { computed } from '@angular/core';
@@ -101,6 +101,27 @@ export class PokemonApi {
             }
         }
     )
+
+    // CHANGED 12-13 PAGINATION
+    pagedPokemon(pageIndex: Signal<number>, pageSize: Signal<number>){
+        return httpResource<PokemonResponse>(
+            () => ({
+                url: this.url,
+                params: {
+                    limit: String(pageSize()),
+                    offset: String(pageSize() * pageIndex()),
+                }
+            }),
+            {
+                defaultValue:{
+                    count: 0,
+                    next: null,
+                    previous: null,
+                    results: []
+                }
+            }
+        )
+    }
 
     pokemonDetails = httpResource<PokemonDetailsResponse>(() => {
         const id = this.selectedPokemonId();

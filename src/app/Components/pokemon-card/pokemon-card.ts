@@ -5,9 +5,10 @@ import { PokemonService } from '../../Services/pokemon-service';
 import { RouterLink } from '@angular/router';
 import { CopyText } from '../../Directives/copy-text';
 import {MatCardModule} from '@angular/material/card';
+import { AppConfirm } from '../../Directives/app-confirm';
 
 @Component({
-  imports: [RouterLink, CopyText,MatCardModule],
+  imports: [RouterLink, CopyText,MatCardModule, AppConfirm],
   selector: 'app-pokemon-card',
   styleUrl: './pokemon-card.css',
   templateUrl: './pokemon-card.html',
@@ -38,8 +39,8 @@ export class PokemonCard {
 
   // Function to emit the event
 
-  removePokemon(event: MouseEvent): void{
-    event.stopPropagation();
+  removePokemon(): void{
+    
     this.remove.emit(this.pokemon());
   }
 
@@ -58,9 +59,9 @@ export class PokemonCard {
 
 3. Add Mat-Snackbar on Edit and Add ✅
 
-4. Add Mat-Dialog on Remove Confirm?
+4. Add Mat-Dialog on Remove Confirm? ✅
 
-5. Add Mat-Paginator
+5. Add Mat-Paginator 
 
 
 
