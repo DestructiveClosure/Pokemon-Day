@@ -10,7 +10,7 @@
     
     <mat-card-actions class="button-actions">
       <button
-        appConfirm="Delete this character?"
+        appConfirm="Delete {{pokemon().name}}?"
         id="remove-btn"
         (confirmed)="removePokemon()"
         (click)="$event.stopPropagation()"

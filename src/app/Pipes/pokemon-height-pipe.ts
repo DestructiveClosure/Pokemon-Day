@@ -9,4 +9,4 @@ export class PokemonHeightPipe implements PipeTransform {
     if (value == null) return 'N/A';
     return `${(value / 10).toFixed(1)} m`;
   }
-}
+} 
